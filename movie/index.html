@@ -125,8 +125,7 @@ function render(){
 }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 async function pub(obj){
-  obj.topic=CH;
-  var r=await fetch(NTFY+'/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});
+  var r=await fetch(NTFY+'/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:CH,message:JSON.stringify(obj)})});
   if(!r.ok)throw new Error('HTTP '+r.status);
 }
 document.getElementById('addBtn').onclick=async function(){
